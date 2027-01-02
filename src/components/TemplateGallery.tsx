@@ -12,7 +12,7 @@ import { AtsScorePill, AtsBreakdownDrawer } from './AtsBreakdown';
 /** IntersectionObserver lazy-mounted thumbnail: the heavy self-laying-out
  *  document only compiles + mounts when the card scrolls into view — opening
  *  the 50-template gallery stays instantaneous. scale(0.298) live preview. */
-function LazyTemplateThumb({ profile, design, templateId, thumbScale = 0.298 }: { profile: ResumeProfile; design: ResumeDesignConfig; templateId: string; thumbScale?: number }) {
+function LazyTemplateThumb({ profile, design, templateId, thumbScale = 0.34 }: { profile: ResumeProfile; design: ResumeDesignConfig; templateId: string; thumbScale?: number }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -193,8 +193,10 @@ export function TemplateGallery({
                 >
                   {/* scaled live preview */}
                   <div className="relative bg-[#F1F3F5] p-2.5">
-                    <div className="mx-auto overflow-hidden" style={{ width: 237, height: 335 }}>
-                      <LazyTemplateThumb profile={profile} design={clampDesignConfig(t.config)} templateId={t.id} />
+                    <div className="mx-auto overflow-hidden" style={{ width: 270, height: 382 }}>
+                      <div className="transition-transform duration-300 ease-out group-hover:scale-[1.05] origin-top">
+                        <LazyTemplateThumb profile={profile} design={clampDesignConfig(t.config)} templateId={t.id} />
+                      </div>
                     </div>
                     {/* zoom button */}
                     <button

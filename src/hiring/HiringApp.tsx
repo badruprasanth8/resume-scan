@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Persona } from '../lib/persona';
+import { HostedAccountMenu } from '../components/HostedAccountMenu';
 import { HiringIcon, type HiringIconName } from './icons';
 import { WorkspaceSwitch } from './WorkspaceSwitch';
 import { getHiringStatus } from './api';
@@ -67,7 +68,6 @@ export default function HiringApp({ onSwitch }: { onSwitch: (p: Persona) => void
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
       <header className="h-14 shrink-0 flex items-center gap-3 border-b border-[#E2E8F0] bg-white px-4">
         <span className="text-sm font-semibold">resume-scan</span>
-        <WorkspaceSwitch persona="employer" onSwitch={onSwitch} />
         {pins.length > 0 && (
           <div className="flex items-center gap-1.5 overflow-x-auto" aria-label="Pinned JDs">
             {pins.map((pin) => (
@@ -83,6 +83,11 @@ export default function HiringApp({ onSwitch }: { onSwitch: (p: Persona) => void
             ))}
           </div>
         )}
+        <div className="flex-1" />
+        <div className="flex items-center justify-end gap-1.5 shrink-0">
+          <span className="hidden md:inline-flex"><WorkspaceSwitch persona="employer" onSwitch={onSwitch} /></span>
+          <HostedAccountMenu />
+        </div>
       </header>
       {status?.available ? (
         <div className="flex-1 min-h-0 flex">
